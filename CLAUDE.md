@@ -17,6 +17,8 @@ Update this list as files are added.
 - `tools/analog-pwm/index.html`: the Analog and PWM converter page
 - `tools/analog-pwm/converter.js`: the converter's calculations, pictures and code examples
 
+When a CSS or JavaScript file changes, raise the version number in its links on every page (`?v=2` becomes `?v=3`). Otherwise browsers may keep using the old copy.
+
 ## Key Requirements
 
 1. Every page must be responsive and work on desktop, tablet and phone.
