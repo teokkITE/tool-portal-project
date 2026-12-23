@@ -7,9 +7,13 @@
 
 ## Project Structure
 
-Nearly empty for now. Update this list as files are added.
+Update this list as files are added.
 
 - `CLAUDE.md`: this file, at the top level
+- `index.html`: the homepage
+- `css/style.css`: styles and theme colours for all pages
+- `js/theme.js`: the light/dark theme button for all pages
+- `tools/tool-1/index.html`: placeholder tool page
 
 ## Key Requirements
 
@@ -31,9 +35,10 @@ A web portal where students try out small web tools for learning the Arduino Uno
 
 ### Phase 1: the portal and its first tool
 
-- Build the homepage, the theme button and one tool: the **Analog and PWM converter**.
-- **In:** a voltage (0-5 V), an `analogRead` value (0-1023) or an `analogWrite` value (0-255).
-- **Out:** the matching values, the working, a live picture, and Arduino code to copy.
+- [x] **Portal (done):** the homepage, the theme button, and a placeholder card, "Tool 1 — coming soon", that opens and closes.
+- [ ] **First tool:** replace the placeholder with the **Analog and PWM converter**.
+  - **In:** a voltage (0-5 V), an `analogRead` value (0-1023) or an `analogWrite` value (0-255).
+  - **Out:** the matching values, the working, a live picture, and Arduino code to copy.
 
 ### Phase 2: more tools (not decided yet)
 

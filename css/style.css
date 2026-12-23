@@ -1,0 +1,117 @@
+/* Colours are set once here; the rest of the file refers to them by name. */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #f5f5f5;
+  --text: #1f1f1f;
+  --border: #767676;
+  --link: #0b57d0;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1a1a1a;
+  --surface: #262626;
+  --text: #f0f0f0;
+  --border: #8c8c8c;
+  --link: #9ec5ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+.site-header,
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-name {
+  color: var(--text);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.theme-toggle {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+h1 {
+  line-height: 1.2;
+}
+
+/* Fits as many cards per row as the screen allows: one on a phone. */
+.tool-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-card {
+  display: block;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.tool-card:hover {
+  border-color: var(--link);
+}
+
+.tool-card h2 {
+  margin: 0 0 0.5rem;
+  color: var(--link);
+  font-size: 1.25rem;
+  text-decoration: underline;
+}
+
+.tool-card p {
+  margin: 0;
+}
+
+.back-link {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
