@@ -14,14 +14,43 @@
   </header>
 
   <main>
-    <h1>Small tools for learning the Arduino Uno</h1>
-    <p>Pick a tool to try it out in your browser.</p>
+    <section class="intro">
+      <div>
+        <h1>Small tools for learning the Arduino Uno</h1>
+        <p class="quiet">Pick a tool to try it out in your browser.</p>
+      </div>
+      <!-- Decoration: a breadboard with three jumper wires -->
+      <svg class="breadboard" viewBox="0 0 520 320" aria-hidden="true">
+        <defs>
+          <pattern id="holes" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="12" cy="12" r="4.5" fill="var(--board-hole)"/>
+          </pattern>
+        </defs>
+        <rect x="4" y="4" width="512" height="312" rx="22" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+        <rect x="24" y="150" width="472" height="20" rx="10" fill="var(--background)"/>
+        <rect transform="translate(32 20)" width="456" height="120" fill="url(#holes)"/>
+        <rect transform="translate(32 172)" width="456" height="120" fill="url(#holes)"/>
+        <path class="wire" stroke="var(--voltage)" d="M68 56Q150 20 284 232"/>
+        <path class="wire" stroke="var(--reading)" d="M236 80Q330 0 428 56"/>
+        <path class="wire" stroke="var(--pwm)" d="M332 256Q500 310 476 104"/>
+        <g fill="var(--text)">
+          <circle cx="68" cy="56" r="9"/><circle cx="284" cy="232" r="9"/>
+          <circle cx="236" cy="80" r="9"/><circle cx="428" cy="56" r="9"/>
+          <circle cx="332" cy="256" r="9"/><circle cx="476" cy="104" r="9"/>
+        </g>
+      </svg>
+    </section>
 
     <!-- One card per tool. To add a tool, create tools/<tool-name>/index.html
          and copy one <li> below, changing its link and text. -->
     <ul class="tool-list">
       <li>
         <a class="tool-card" href="tools/analog-pwm/index.html">
+          <div class="chips" aria-hidden="true">
+            <span class="chip chip-voltage">2.5 V</span>
+            <span class="chip chip-reading">512</span>
+            <span class="chip chip-pwm">128</span>
+          </div>
           <h2>Analog and PWM converter</h2>
           <p>Convert between a voltage, an <code>analogRead</code> value and an <code>analogWrite</code> value, with the working and code to copy.</p>
         </a>

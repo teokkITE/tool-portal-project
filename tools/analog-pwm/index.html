@@ -17,82 +17,80 @@
   <main>
     <a class="back-link" href="../../index.html">Back to all tools</a>
     <h1>Analog and PWM converter</h1>
-    <p>Type a number in any box. The other two update to match.</p>
+    <p class="lead">Type a number in any box. The other two update to match.</p>
     <noscript><p>This tool needs JavaScript, which is turned off in your browser.</p></noscript>
 
     <div class="field-row">
-      <div class="field">
+      <div class="field field-voltage">
         <label for="voltage">Voltage (0 to 5 V)</label>
         <input id="voltage" type="text" inputmode="decimal" autocomplete="off" aria-describedby="voltage-error">
         <p class="field-error" id="voltage-error" aria-live="polite"></p>
       </div>
-      <div class="field">
+      <div class="field field-reading">
         <label for="reading"><code>analogRead</code> value (0 to 1023)</label>
         <input id="reading" type="text" inputmode="numeric" autocomplete="off" aria-describedby="reading-error">
         <p class="field-error" id="reading-error" aria-live="polite"></p>
       </div>
-      <div class="field">
+      <div class="field field-pwm">
         <label for="pwm"><code>analogWrite</code> value (0 to 255)</label>
         <input id="pwm" type="text" inputmode="numeric" autocomplete="off" aria-describedby="pwm-error">
         <p class="field-error" id="pwm-error" aria-live="polite"></p>
       </div>
     </div>
 
-    <p>This tool assumes an Arduino Uno running at 5 V with its default settings.</p>
+    <p class="quiet">This tool assumes an Arduino Uno running at 5 V with its default settings.</p>
 
     <div id="results" hidden>
       <div class="panel-row">
         <section class="panel">
           <h2>Reading a voltage: <code>analogRead</code></h2>
           <p>The Uno measures the voltage on an analog pin (A0 to A5) and turns it into a whole number from 0 to 1023.</p>
-
-          <h3>Working</h3>
-          <p class="working" id="to-reading"></p>
-          <p class="working" id="reading-to-voltage"></p>
-          <p>The Uno rounds readings down, so turning a reading back into volts can give a slightly lower voltage.</p>
-
-          <h3>Picture</h3>
-          <svg class="picture" id="voltage-picture" viewBox="0 0 320 70" role="img">
-            <rect class="picture-fill" id="voltage-bar" x="10" y="10" width="0" height="30"/>
-            <rect class="picture-outline" x="10" y="10" width="300" height="30"/>
-            <text x="10" y="60">0 V</text>
-            <text x="160" y="60" text-anchor="middle">2.5 V</text>
-            <text x="310" y="60" text-anchor="end">5 V</text>
+          <svg class="voltage-picture" id="voltage-picture" viewBox="0 0 100 10" preserveAspectRatio="none" role="img">
+            <rect id="voltage-bar" width="0" height="10"/>
           </svg>
+          <div class="picture-scale" aria-hidden="true"><span>0 V</span><span>2.5 V</span><span>5 V</span></div>
+          <dl class="working">
+            <div id="to-reading-row"><dt>Reading</dt><dd id="to-reading"></dd></div>
+            <div><dt>Voltage</dt><dd id="reading-to-voltage"></dd></div>
+          </dl>
+          <p class="quiet">The Uno rounds readings down, so turning a reading back into volts can give a slightly lower voltage.</p>
         </section>
 
         <section class="panel">
           <h2>Making a PWM output: <code>analogWrite</code></h2>
           <p>PWM (pulse-width modulation) switches a pin on and off very fast. The pin is always at 0 V or 5 V, and only the <strong>average</strong> voltage changes. The share of time it is on is called the duty cycle.</p>
-
-          <h3>Working</h3>
-          <p class="working" id="to-pwm"></p>
-          <p class="working" id="pwm-to-duty"></p>
-          <p class="working" id="pwm-to-voltage"></p>
-
-          <h3>Picture</h3>
-          <svg class="picture" id="wave-picture" viewBox="0 0 320 90" role="img">
-            <text x="0" y="20">5 V</text>
-            <text x="0" y="75">0 V</text>
-            <path class="picture-line" id="wave" d=""/>
-          </svg>
-          <p>PWM works only on pins 3, 5, 6, 9, 10 and 11.</p>
+          <div class="wave">
+            <div class="picture-scale" aria-hidden="true"><span>5 V</span><span>0 V</span></div>
+            <svg id="wave-picture" viewBox="0 0 400 80" preserveAspectRatio="none" role="img">
+              <path id="wave" d=""/>
+            </svg>
+          </div>
+          <dl class="working">
+            <div id="to-pwm-row"><dt>PWM value</dt><dd id="to-pwm"></dd></div>
+            <div><dt>Duty cycle</dt><dd id="pwm-to-duty"></dd></div>
+            <div><dt>Average voltage</dt><dd id="pwm-to-voltage"></dd></div>
+          </dl>
+          <p class="quiet">PWM works only on pins 3, 5, 6, 9, 10 and 11.</p>
         </section>
       </div>
 
       <h2>Arduino code to copy</h2>
-
-      <h3 id="read-code-title">Read a voltage on pin A0</h3>
-      <p>Shows its results in the Arduino app's Serial Monitor. Never connect more than 5 V to a pin, because it can damage the Uno.</p>
-      <pre class="code" id="read-code" tabindex="0" role="region" aria-labelledby="read-code-title"></pre>
-      <p><button class="button" type="button" data-copy="read-code">Copy the reading code</button>
-        <span class="copy-status" role="status"></span></p>
-
-      <h3 id="write-code-title">Send a PWM output to pin 9</h3>
-      <p>Uses the <code>analogWrite</code> value above.</p>
-      <pre class="code" id="write-code" tabindex="0" role="region" aria-labelledby="write-code-title"></pre>
-      <p><button class="button" type="button" data-copy="write-code">Copy the PWM code</button>
-        <span class="copy-status" role="status"></span></p>
+      <div class="code-row">
+        <section>
+          <h3 id="read-code-title">Read a voltage on pin A0</h3>
+          <p>Shows its results in the Arduino app's Serial Monitor. Never connect more than 5 V to a pin, because it can damage the Uno.</p>
+          <pre class="code" id="read-code" tabindex="0" role="region" aria-labelledby="read-code-title"></pre>
+          <p><button class="button" type="button" data-copy="read-code">Copy the reading code</button>
+            <span class="copy-status" role="status"></span></p>
+        </section>
+        <section>
+          <h3 id="write-code-title">Send a PWM output to pin 9</h3>
+          <p>Uses the <code>analogWrite</code> value above.</p>
+          <pre class="code" id="write-code" tabindex="0" role="region" aria-labelledby="write-code-title"></pre>
+          <p><button class="button" type="button" data-copy="write-code">Copy the PWM code</button>
+            <span class="copy-status" role="status"></span></p>
+        </section>
+      </div>
     </div>
   </main>
 </body>

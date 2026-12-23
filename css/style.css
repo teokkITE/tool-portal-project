@@ -1,50 +1,131 @@
+/* Fonts are stored in this project, so pages work offline. */
+@font-face {
+  font-family: "Fredoka";
+  src: url("../fonts/fredoka.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("../fonts/dm-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* Colours are set once here; the rest of the file refers to them by name. */
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --surface: #f5f5f5;
-  --text: #1f1f1f;
-  --border: #767676;
-  --link: #0b57d0;
-  --error: #b3261e;
+  --background: #f1f3fb;
+  --surface: #ffffff;
+  --text: #1e2140;
+  --quiet-text: #52577a;
+  --border: #787da3;
+  --accent: #3d3bc4;
+  --on-accent: #ffffff;
+  --board-hole: #c3c8e0;
+
+  /* Each quantity keeps its own colour in both themes. Text on these
+     colours always uses --on-quantity. */
+  --voltage: #ffd45e;
+  --reading: #8ec5ff;
+  --pwm: #ff9e80;
+  --on-quantity: #1e2140;
+  --field: #ffffff;
+  --field-error: #b3202c;
+
+  --heading-font: "Fredoka", system-ui, sans-serif;
+  --body-font: "Nunito", system-ui, sans-serif;
+  --code-font: "DM Mono", ui-monospace, monospace;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #1a1a1a;
-  --surface: #262626;
-  --text: #f0f0f0;
-  --border: #8c8c8c;
-  --link: #9ec5ff;
-  --error: #ffb4ab;
+  --background: #15172b;
+  --surface: #20233f;
+  --text: #eef0ff;
+  --quiet-text: #b6bbdd;
+  --border: #7f85b5;
+  --accent: #b4b6ff;
+  --on-accent: #15172b;
+  --board-hole: #454a75;
 }
 
+/* Shared by all pages */
 * {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  font-family: var(--body-font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.125rem, 4.6vw, 3.25rem);
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: 1.625rem;
+}
+
+h3 {
+  font-size: 1.3125rem;
+}
+
+code,
+pre {
+  font-family: var(--code-font);
+}
+
+code {
+  font-size: 0.92em;
 }
 
 a {
-  color: var(--link);
+  color: var(--accent);
+  text-underline-offset: 0.25em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--link);
-  outline-offset: 2px;
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .site-header,
 main {
-  max-width: 64rem;
+  max-width: 70rem;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
+}
+
+main {
+  padding-bottom: 4.5rem;
 }
 
 .site-header {
@@ -52,38 +133,84 @@ main {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
-  border-bottom: 1px solid var(--border);
+  gap: 0.75rem;
 }
 
 .site-name {
   color: var(--text);
-  font-weight: bold;
+  font-family: var(--heading-font);
+  font-size: 1.25rem;
+  font-weight: 600;
   text-decoration: none;
 }
 
 .theme-toggle,
 .button {
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--surface);
-  color: var(--text);
+  min-height: 2.875rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
   font: inherit;
+  font-weight: 700;
   cursor: pointer;
 }
 
-h1 {
-  line-height: 1.2;
+.theme-toggle {
+  border: 2px solid var(--text);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.button {
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.quiet {
+  color: var(--quiet-text);
+}
+
+/* Homepage */
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem 3.5rem;
+  padding: 1.5rem 0 3.5rem;
+}
+
+.intro > * {
+  flex: 1 1 25rem;
+  min-width: 0;
+}
+
+.intro h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  text-wrap: balance;
+}
+
+.intro p {
+  margin: 1.25rem 0 0;
+  font-size: 1.3125rem;
+}
+
+.breadboard {
+  display: block;
+  width: 100%;
+}
+
+.breadboard .wire {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
 }
 
 /* Fits as many cards per row as the screen allows: one on a phone. */
 .tool-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
-  margin: 1.5rem 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr));
+  gap: 1.5rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -91,130 +218,233 @@ h1 {
 .tool-card {
   display: block;
   height: 100%;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  padding: 1.75rem;
+  border: 2px solid var(--text);
+  border-radius: 24px;
   background: var(--surface);
   color: var(--text);
   text-decoration: none;
 }
 
 .tool-card:hover {
-  border-color: var(--link);
+  border-color: var(--accent);
 }
 
 .tool-card h2 {
-  margin: 0 0 0.5rem;
-  color: var(--link);
-  font-size: 1.25rem;
+  margin: 1.125rem 0 0.5rem;
+  color: var(--accent);
   text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 .tool-card p {
   margin: 0;
 }
 
-.back-link {
-  display: inline-block;
-  padding: 0.5rem 0;
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.25rem 0.875rem;
+  border-radius: 999px;
+  color: var(--on-quantity);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.chip-voltage,
+.field-voltage {
+  background: var(--voltage);
+}
+
+.chip-reading,
+.field-reading {
+  background: var(--reading);
+}
+
+.chip-pwm,
+.field-pwm {
+  background: var(--pwm);
 }
 
 /* Tool pages */
-[hidden] {
-  display: none !important;
+.back-link {
+  display: inline-block;
+  margin-bottom: 0.625rem;
+  padding: 0.625rem 0;
+  font-weight: 700;
+}
+
+.lead {
+  margin: 0.625rem 0 1.5rem;
+  font-size: 1.1875rem;
 }
 
 .field-row,
-.panel-row {
+.panel-row,
+.code-row {
   display: grid;
-  gap: 1rem;
-  margin: 1.5rem 0;
+  gap: 1.5rem;
 }
 
 .field-row {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
 }
 
-.panel-row {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+.panel-row,
+.code-row {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
 }
 
+.field {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border-radius: 20px;
+  color: var(--on-quantity);
+}
+
+/* Labels stretch, so the boxes stay level when a label takes two lines. */
 .field label {
-  display: block;
-  margin-bottom: 0.25rem;
-  font-weight: bold;
+  flex: 1;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
 }
 
 .field input {
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--background);
-  color: var(--text);
-  font: inherit;
+  min-height: 3.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 2px solid var(--on-quantity);
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--on-quantity);
+  font-family: var(--code-font);
+  font-size: 1.75rem;
+}
+
+.field input:focus-visible {
+  outline-color: var(--on-quantity);
 }
 
 .field input[aria-invalid="true"] {
-  border: 2px solid var(--error);
+  border: 4px solid var(--field-error);
 }
 
+/* Keeps room for a message, so the page doesn't jump when one appears. */
 .field-error {
-  margin: 0.25rem 0 0;
-  color: var(--error);
+  min-height: 1.55em;
+  margin: 0.375rem 0 0;
+  font-weight: 700;
 }
 
 .panel {
   min-width: 0;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  padding: 1.75rem;
+  border-radius: 24px;
+  background: var(--surface);
 }
 
-.panel h2 {
-  margin-top: 0;
-  font-size: 1.25rem;
+.panel > p {
+  margin: 0.625rem 0 1.25rem;
+}
+
+.panel > p:last-child {
+  margin: 0.875rem 0 0;
+}
+
+.voltage-picture {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  border: 2px solid var(--text);
+  border-radius: 10px;
+}
+
+.voltage-picture rect {
+  fill: var(--reading);
+}
+
+.picture-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--quiet-text);
+  font-size: 0.9375rem;
+}
+
+.wave {
+  display: flex;
+  gap: 0.875rem;
+}
+
+.wave .picture-scale {
+  flex-direction: column;
+}
+
+.wave svg {
+  flex: 1;
+  min-width: 0;
+  height: 5rem;
+}
+
+.wave path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
 }
 
 .working {
-  margin: 0.5rem 0;
-  padding: 0.5rem;
-  background: var(--surface);
+  margin: 1.375rem 0 0;
+}
+
+.working > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.working dt {
+  flex: 0 0 8rem;
+  color: var(--quiet-text);
+}
+
+.working dd {
+  flex: 1 1 13rem;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--code-font);
+  font-size: 0.9375rem;
+  line-height: 1.75;
   overflow-wrap: anywhere;
 }
 
-.picture {
-  display: block;
-  width: 100%;
-  max-width: 30rem;
+#results > h2 {
+  margin: 3rem 0 1.25rem;
+  font-size: 2rem;
 }
 
-.picture text {
-  fill: var(--text);
-  font-size: 14px;
+.code-row > section {
+  min-width: 0;
 }
 
-.picture-fill {
-  fill: var(--link);
-}
-
-.picture-outline {
-  fill: none;
-  stroke: var(--border);
-}
-
-.picture-line {
-  fill: none;
-  stroke: var(--link);
-  stroke-width: 3;
+.code-row p {
+  margin: 0.375rem 0 0.875rem;
 }
 
 /* Long lines of code scroll inside the box, not the whole page. */
 .code {
+  margin: 0 0 0.875rem;
+  padding: 1.25rem;
   overflow-x: auto;
-  padding: 1rem;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 20px;
   background: var(--surface);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }

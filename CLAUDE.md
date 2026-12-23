@@ -12,6 +12,7 @@ Update this list as files are added.
 - `CLAUDE.md`: this file, at the top level
 - `index.html`: the homepage
 - `css/style.css`: styles and theme colours for all pages
+- `fonts/`: the three fonts and their licences
 - `js/theme.js`: the light/dark theme button for all pages
 - `tools/analog-pwm/index.html`: the Analog and PWM converter page
 - `tools/analog-pwm/converter.js`: the converter's calculations, pictures and code examples
@@ -21,6 +22,14 @@ Update this list as files are added.
 1. Every page must be responsive and work on desktop, tablet and phone.
 2. Users can toggle between a light and a dark theme. The default is the light theme.
 3. Text must stay easy to read, with good contrast, in both the light and the dark theme.
+
+## Visual Design
+
+The chosen design is **Breadboard**. Use its colours and fonts for every new page.
+
+- **Colours:** named at the top of `css/style.css`, for both themes. Use the names, not new colour codes.
+- **Meaning:** yellow is voltage, blue is an `analogRead` value, coral is an `analogWrite` (PWM) value.
+- **Fonts:** Fredoka for headings, Nunito for text, DM Mono for code and numbers.
 
 ## Feature Plan
 

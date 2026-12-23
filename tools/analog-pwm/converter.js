@@ -75,7 +75,7 @@
     const { source, value, exactReading, reading, exactPwm, pwm } = result;
     const start = `${value} ÷ ${fields[source].fullScale}`;
 
-    byId("to-reading").hidden = source === "reading";
+    byId("to-reading-row").hidden = source === "reading";
     let readingNote = "";
     if (exactReading === READING_STEPS) {
       readingNote = `, but the highest reading is ${MAX_READING}`;
@@ -84,27 +84,27 @@
     }
     setText(
       "to-reading",
-      `Reading: ${start} × ${READING_STEPS} ${equals(exactReading)}${readingNote}`
+      `${start} × ${READING_STEPS} ${equals(exactReading)}${readingNote}`
     );
     setText(
       "reading-to-voltage",
-      `Voltage from reading: ${reading} ÷ ${READING_STEPS} × ${SUPPLY_VOLTS} ` +
+      `${reading} ÷ ${READING_STEPS} × ${SUPPLY_VOLTS} ` +
         `${equals(readingToVolts(reading))} V`
     );
 
-    byId("to-pwm").hidden = source === "pwm";
+    byId("to-pwm-row").hidden = source === "pwm";
     const pwmNote = exactPwm === pwm ? "" : `, rounded to ${pwm}`;
     setText(
       "to-pwm",
-      `PWM value: ${start} × ${MAX_PWM} ${equals(exactPwm)}${pwmNote}`
+      `${start} × ${MAX_PWM} ${equals(exactPwm)}${pwmNote}`
     );
     setText(
       "pwm-to-duty",
-      `Duty cycle: ${pwm} ÷ ${MAX_PWM} × 100 ${equals(dutyPercent(pwm), 1)}%`
+      `${pwm} ÷ ${MAX_PWM} × 100 ${equals(dutyPercent(pwm), 1)}%`
     );
     setText(
       "pwm-to-voltage",
-      `Average voltage: ${pwm} ÷ ${MAX_PWM} × ${SUPPLY_VOLTS} ` +
+      `${pwm} ÷ ${MAX_PWM} × ${SUPPLY_VOLTS} ` +
         `${equals(pwmToVolts(pwm))} V`
     );
   }
@@ -114,10 +114,10 @@
   const dutyPercent = (pwm) => (pwm * 100) / MAX_PWM;
 
   function wavePath(duty) {
-    const left = 40;
-    const right = 316;
-    const high = 15;
-    const low = 70;
+    const left = 2;
+    const right = 400;
+    const high = 6;
+    const low = 74;
     if (duty === 0) return `M${left} ${low}H${right}`;
     if (duty === 1) return `M${left} ${high}H${right}`;
     const cycles = 4;
@@ -132,7 +132,7 @@
 
   function showPictures({ reading, pwm }) {
     const volts = readingToVolts(reading);
-    byId("voltage-bar").setAttribute("width", (volts / SUPPLY_VOLTS) * 300);
+    byId("voltage-bar").setAttribute("width", (volts / SUPPLY_VOLTS) * 100);
     byId("voltage-picture").setAttribute(
       "aria-label",
       `Bar filled to ${format(volts)} V out of ${SUPPLY_VOLTS} V`
@@ -148,7 +148,7 @@
   function showCode({ reading, pwm }) {
     setText(
       "read-code",
-      `// Reads the voltage on pin A0 and prints it twice a second.
+      `// Prints the voltage on pin A0 twice a second.
 // Example: a reading of ${reading} means about ${format(readingToVolts(reading))} V.
 
 const int inputPin = A0;
@@ -174,7 +174,7 @@ void loop() {
     setText(
       "write-code",
       `// Sends a PWM output to pin 9.
-// ${pwm} out of 255 is on for about ${format(dutyPercent(pwm), 1)}% of the time (average about ${format(pwmToVolts(pwm))} V).
+// ${pwm} out of 255 is on for about ${format(dutyPercent(pwm), 1)}% of the time.
 
 const int outputPin = 9;
 const int pwmValue = ${pwm};
@@ -185,7 +185,7 @@ void setup() {
 }
 
 void loop() {
-  // Nothing to do here: the output keeps running by itself.
+  // Nothing to do: the output keeps running.
 }
 `
     );
