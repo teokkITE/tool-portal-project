@@ -17,6 +17,28 @@ Nearly empty for now. Update this list as files are added.
 2. Users can toggle between a light and a dark theme. The default is the light theme.
 3. Text must stay easy to read, with good contrast, in both the light and the dark theme.
 
+## Feature Plan
+
+A web portal where students try out small web tools for learning the Arduino Uno.
+
+### Portal structure
+
+- **Homepage** (`index.html`): a short introduction and one card per tool.
+- **Opening a tool:** click its card. Each tool has its own page.
+- **Getting back:** every tool page has a "Back to all tools" link at the top.
+- **Adding a tool later:** give it its own folder, `tools/<tool-name>/`, then add its card to the homepage.
+- **Shared by all pages:** styles in `css/`, and the light/dark theme button in `js/`.
+
+### Phase 1: the portal and its first tool
+
+- Build the homepage, the theme button and one tool: the **Analog and PWM converter**.
+- **In:** a voltage (0-5 V), an `analogRead` value (0-1023) or an `analogWrite` value (0-255).
+- **Out:** the matching values, the working, a live picture, and Arduino code to copy.
+
+### Phase 2: more tools (not decided yet)
+
+- Add more Arduino Uno tools, one at a time. Ask which tool comes next.
+
 ## Rules for Claude
 
 - Explain technical terms in plain language.
