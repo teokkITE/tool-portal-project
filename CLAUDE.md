@@ -13,7 +13,8 @@ Update this list as files are added.
 - `index.html`: the homepage
 - `css/style.css`: styles and theme colours for all pages
 - `js/theme.js`: the light/dark theme button for all pages
-- `tools/tool-1/index.html`: placeholder tool page
+- `tools/analog-pwm/index.html`: the Analog and PWM converter page
+- `tools/analog-pwm/converter.js`: the converter's calculations, pictures and code examples
 
 ## Key Requirements
 
@@ -35,8 +36,8 @@ A web portal where students try out small web tools for learning the Arduino Uno
 
 ### Phase 1: the portal and its first tool
 
-- [x] **Portal (done):** the homepage, the theme button, and a placeholder card, "Tool 1 — coming soon", that opens and closes.
-- [ ] **First tool:** replace the placeholder with the **Analog and PWM converter**.
+- [x] **Portal (done):** the homepage, the theme button, and a card that opens a tool, with a link back.
+- [x] **First tool (done):** the **Analog and PWM converter**. Readings use 1024 steps (voltage = reading ÷ 1024 × 5).
   - **In:** a voltage (0-5 V), an `analogRead` value (0-1023) or an `analogWrite` value (0-255).
   - **Out:** the matching values, the working, a live picture, and Arduino code to copy.
 

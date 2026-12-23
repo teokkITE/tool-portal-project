@@ -6,6 +6,7 @@
   --text: #1f1f1f;
   --border: #767676;
   --link: #0b57d0;
+  --error: #b3261e;
 }
 
 :root[data-theme="dark"] {
@@ -15,6 +16,7 @@
   --text: #f0f0f0;
   --border: #8c8c8c;
   --link: #9ec5ff;
+  --error: #ffb4ab;
 }
 
 * {
@@ -60,7 +62,8 @@ main {
   text-decoration: none;
 }
 
-.theme-toggle {
+.theme-toggle,
+.button {
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
   border: 1px solid var(--border);
@@ -114,4 +117,104 @@ h1 {
 .back-link {
   display: inline-block;
   padding: 0.5rem 0;
+}
+
+/* Tool pages */
+[hidden] {
+  display: none !important;
+}
+
+.field-row,
+.panel-row {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.field-row {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.panel-row {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+
+.field input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+.field input[aria-invalid="true"] {
+  border: 2px solid var(--error);
+}
+
+.field-error {
+  margin: 0.25rem 0 0;
+  color: var(--error);
+}
+
+.panel {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.working {
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+}
+
+.picture text {
+  fill: var(--text);
+  font-size: 14px;
+}
+
+.picture-fill {
+  fill: var(--link);
+}
+
+.picture-outline {
+  fill: none;
+  stroke: var(--border);
+}
+
+.picture-line {
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 3;
+}
+
+/* Long lines of code scroll inside the box, not the whole page. */
+.code {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
 }
